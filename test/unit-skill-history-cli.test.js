@@ -35,7 +35,11 @@ function createCodexFixture() {
   const fileContent = [
     JSON.stringify({
       type: "session_meta",
-      payload: { id: sessionId, timestamp: "2026-02-09T00:00:00Z" },
+      payload: {
+        cwd: "/workspace/demo",
+        id: sessionId,
+        timestamp: "2026-02-09T00:00:00Z",
+      },
     }),
     JSON.stringify({
       type: "response_item",
@@ -807,6 +811,7 @@ test("runCli list --json 输出结构正确", () => {
       assert.ok(Array.isArray(payload.items));
       assert.equal(payload.total, 1);
       assert.equal(payload.items[0].sessionId, fixture.sessionId);
+      assert.equal(payload.items[0].cwd, "/workspace/demo");
     });
   } finally {
     if (originalCodexHome === undefined) {
@@ -818,7 +823,7 @@ test("runCli list --json 输出结构正确", () => {
   }
 });
 
-test("runCli list 人类可读输出包含标题字段", () => {
+test("runCli list 人类可读输出包含标题和工作目录字段", () => {
   const fixture = createCodexFixture();
   const originalCodexHome = process.env.CODEX_HOME;
   process.env.CODEX_HOME = fixture.tempRoot;
@@ -834,6 +839,37 @@ test("runCli list 人类可读输出包含标题字段", () => {
       assert.ok(text.includes("历史标题"));
       assert.ok(text.includes("sessionId:"));
       assert.ok(text.includes("时间:"));
+      assert.ok(text.includes("工作目录: /workspace/demo"));
+    });
+  } finally {
+    if (originalCodexHome === undefined) {
+      delete process.env.CODEX_HOME;
+    } else {
+      process.env.CODEX_HOME = originalCodexHome;
+    }
+    fs.rmSync(fixture.tempRoot, { recursive: true, force: true });
+  }
+});
+
+test("runCli list 对缺少 cwd 的旧会话显示未知并返回空字符串", () => {
+  const fixture = createArchivedFixture();
+  const originalCodexHome = process.env.CODEX_HOME;
+  process.env.CODEX_HOME = fixture.tempRoot;
+
+  try {
+    withCapturedStdStreams(({ logs, errors }) => {
+      const code = cli.runCli(["list", "--source", "archived"]);
+      assert.equal(code, cli.EXIT_CODES.OK);
+      assert.equal(errors.length, 0);
+      assert.ok(logs.join("\n").includes("工作目录: 未知"));
+    });
+
+    withCapturedStdStreams(({ logs, errors }) => {
+      const code = cli.runCli(["list", "--source", "archived", "--json"]);
+      assert.equal(code, cli.EXIT_CODES.OK);
+      assert.equal(errors.length, 0);
+      const payload = JSON.parse(logs.join("\n"));
+      assert.equal(payload.items[0].cwd, "");
     });
   } finally {
     if (originalCodexHome === undefined) {

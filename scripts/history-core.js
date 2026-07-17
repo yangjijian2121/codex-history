@@ -128,6 +128,7 @@ function extractSessionMetaFromItems(items) {
   for (const item of items) {
     if (item && item.type === "session_meta" && item.payload && item.payload.id) {
       return {
+        cwd: typeof item.payload.cwd === "string" ? item.payload.cwd : "",
         id: item.payload.id,
         timestamp: item.payload.timestamp || "",
       };
@@ -365,6 +366,7 @@ function buildSessionEntry({ filePath, historyMap, items, source }) {
   const timestamp = historyItem && historyItem.ts ? historyItem.ts : meta.timestamp;
 
   return {
+    cwd: meta.cwd,
     filePath,
     sessionId: meta.id,
     source,

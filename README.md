@@ -10,6 +10,7 @@
 
 - 列出会话历史（默认仅展示未归档 `sessions`，支持通过 `--source archived|all` 查看归档或全部）
 - 会话列表输出包含标题（标题为空时回退为 `sessionId`）
+- 会话列表输出包含对话当时的项目工作目录（读取 `session_meta.payload.cwd`，旧会话缺失时显示“未知”）
 - 按 `session-id` 预览会话内容
 - 将指定会话导出为 Markdown 内容文件（输出路径必须位于当前项目工作目录内，导出内容包含 `sessionId`、来源、时间与按时间顺序排列的用户/助手消息）
 - 归档指定会话（`sessions` -> `archived_sessions`）

@@ -25,6 +25,7 @@ function formatListHuman(payload) {
     const titleText = formatListTitle(item.title, item.sessionId);
     lines.push(`- [${sourceText}] 标题: ${titleText}`);
     lines.push(`  sessionId: ${item.sessionId} | 时间: ${timeText}`);
+    lines.push(`  工作目录: ${item.cwd || "未知"}`);
     lines.push(`  文件: ${item.filePath}`);
   }
   return lines.join("\n");

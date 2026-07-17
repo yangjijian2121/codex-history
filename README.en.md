@@ -10,6 +10,7 @@
 
 - List session history (shows active `sessions` by default, with `--source archived|all` for archived-only or all sessions)
 - Show session title in list output (falls back to `sessionId` when title is empty)
+- Show the session project working directory from `session_meta.payload.cwd` (displays `未知` for older sessions without it)
 - Preview session content by `session-id`
 - Export a specific session to a Markdown content file, with the output path restricted to the current project working directory; the exported file includes `sessionId`, source, time, and user/assistant messages laid out in chronological order
 - Archive specific sessions (`sessions` -> `archived_sessions`)

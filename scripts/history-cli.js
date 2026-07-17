@@ -428,6 +428,7 @@ function runList(options) {
 
   const payload = {
     items: items.map((item) => ({
+      cwd: item.cwd,
       filePath: item.filePath,
       sessionId: item.sessionId,
       source: item.source,

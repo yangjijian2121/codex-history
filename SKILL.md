@@ -91,7 +91,9 @@ node scripts/history-cli.js delete --session-id <id> [--session-id <id> ...] [--
 - 失败时额外输出：`reason`、`nextAction`
 
 ### list 输出约定（强制）
-- 人类可读输出必须包含 `标题`、`sessionId`、`时间`、`文件`
+- 人类可读输出必须包含 `标题`、`sessionId`、`时间`、`工作目录`、`文件`
+- `工作目录` 从 `session_meta.payload.cwd` 读取；旧会话缺失时显示 `未知`
+- JSON 输出必须在每个 `items[]` 中包含 `cwd` 字段，缺失时为空字符串
 - 标题为空时回退 `sessionId` 作为标题，禁止省略标题字段
 - 标题过长时可摘要显示，但必须保留标题字段标签
 
